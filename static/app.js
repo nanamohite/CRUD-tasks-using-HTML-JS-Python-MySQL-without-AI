@@ -48,6 +48,7 @@ function makeCell(text) {
 }
 
 function renderUsers(users) {
+  console.log('renderUsers=>', users);
   userCount.textContent = String(users.length);
   usersList.replaceChildren();
 
@@ -63,12 +64,17 @@ function renderUsers(users) {
   }
 
   users.forEach((user) => {
+    console.log('user=>', user);
     const row = document.createElement("tr");
+    console.log('row=>', row);
     const nameCell = makeCell("");
+    console.log('nameCell=>', nameCell);
     const name = document.createElement("span");
+    console.log('name=>', name);
     name.className = "user-name";
     name.textContent = `${user.firstname} ${user.lastname}`;
     const id = document.createElement("span");
+    console.log('id=>', id);
     id.className = "user-id";
     id.textContent = `ID ${user.id}`;
     nameCell.append(name, id);
@@ -79,6 +85,7 @@ function renderUsers(users) {
     editButton.className = "action-button";
     editButton.type = "button";
     editButton.textContent = "Edit";
+    console.log('editButton=>', editButton);
     editButton.addEventListener("click", () => beginEdit(user));
 
     const deleteButton = document.createElement("button");
@@ -143,6 +150,7 @@ function resetForm() {
 }
 
 async function removeUser(user) {
+  console.log('remove user=>', user);
   if (
     !window.confirm(
       `Delete ${user.firstname} ${user.lastname}? This cannot be undone.`,
@@ -160,6 +168,7 @@ async function removeUser(user) {
 }
 
 form.addEventListener("submit", async (event) => {
+  console.log('form submit event=>', event);
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form).entries());
   if (!data.password) delete data.password;
@@ -168,6 +177,8 @@ form.addEventListener("submit", async (event) => {
   showMessage("");
 
   try {
+    // console.log('isEditing=>' ,isEditing);
+    // console.log('EDITING USER ID=>', editingUserId);
     await request(isEditing ? `/api/users/${editingUserId}` : "/api/users", {
       method: isEditing ? "PUT" : "POST",
       body: JSON.stringify(data),
